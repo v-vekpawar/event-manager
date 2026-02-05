@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Events | Curated</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-sparkles"></i> Sydney<span>Curated</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Discover</a>
+                <a href="#">Categories</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-pill">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search...">
+                </div>
+                <a href="{{ url_for('auth.login') }}" class="btn-icon"><i class="fa-regular fa-user"></i></a>
+            </div>
+        </nav>
+
+        <!-- Categories Dropdown Modal -->
+        <div id="categoriesDropdown" class="categories-dropdown" style="display: none;">
+            <div class="categories-dropdown-content">
+                <h3>Browse by Category</h3>
+                <div class="categories-grid">
+                    <div class="category-item" data-category="all">
+                        <i class="fa-solid fa-grid"></i>
+                        <span>All Events</span>
+                    </div>
+                    <div class="category-item" data-category="Business">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Business</span>
+                    </div>
+                    <div class="category-item" data-category="Music">
+                        <i class="fa-solid fa-music"></i>
+                        <span>Music</span>
+                    </div>
+                    <div class="category-item" data-category="Arts">
+                        <i class="fa-solid fa-palette"></i>
+                        <span>Arts</span>
+                    </div>
+                    <div class="category-item" data-category="Food & Drink">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Food & Drink</span>
+                    </div>
+                    <div class="category-item" data-category="Health">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <span>Health</span>
+                    </div>
+                    <div class="category-item" data-category="Community">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Community</span>
+                    </div>
+                    <div class="category-item" data-category="Sports & Fitness">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <span>Sports & Fitness</span>
+                    </div>
+                    <div class="category-item" data-category="Science & Tech">
+                        <i class="fa-solid fa-flask"></i>
+                        <span>Science & Tech</span>
+                    </div>
+                    <div class="category-item" data-category="Travel & Outdoor">
+                        <i class="fa-solid fa-plane"></i>
+                        <span>Travel & Outdoor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Slider (Featured) -->
+        <header class="hero-section">
+            <div class="swiper heroSwiper">
+                <div class="swiper-wrapper" id="heroWrapper">
+                    <!-- JS Injected Slides -->
+                    <div class="swiper-slide skeleton-slide"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </header>
+
+        <!-- Category Filter -->
+        <div class="category-bar">
+            <button class="cat-pill active" data-cat="all">All</button>
+            <button class="cat-pill" data-cat="Business">Business</button>
+            <button class="cat-pill" data-cat="Music">Music</button>
+            <button class="cat-pill" data-cat="Arts">Arts</button>
+            <button class="cat-pill" data-cat="Food & Drink">Food & Drink</button>
+            <button class="cat-pill" data-cat="Health">Health</button>
+            <button class="cat-pill" data-cat="Community">Community</button>
+            <button class="cat-pill" data-cat="Sports & Fitness">Sports</button>
+        </div>
+
+        <!-- Main Content Sections -->
+        <main id="mainContent">
+
+            <!-- Trending Section -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Trending Now</h2>
+                    <a href="#">View All <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="horizontal-scroll" id="trendingRow">
+                    <!-- Cards -->
+                </div>
+            </section>
+
+            <!-- This Weekend -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>This Weekend</h2>
+                </div>
+                <!-- Standard Grid for specific views -->
+                <div class="events-grid" id="weekendGrid">
+                    <!-- Cards -->
+                </div>
+            </section>
+
+            <!-- More Events Section -->
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>More Events in Sydney</h2>
+                </div>
+                <div class="events-masonry" id="discoverGrid">
+                    <!-- Cards -->
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="{{ url_for('auth.login') }}" class="btn-discover-more">
+                        Discover More <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Ticket Modal (Same as before but refined) -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-glass">
+            <span class="close-modal">&times;</span>
+            <div class="modal-content-split">
+                <div class="modal-img" id="modalImg"></div>
+                <div class="modal-form-area">
+                    <span class="modal-tag" id="modalCategory">Music</span>
+                    <h2 id="modalEventTitle">Event Title</h2>
+                    <p class="modal-meta"><i class="fa-regular fa-calendar"></i> <span id="modalDate">Date</span></p>
+                    <p class="modal-meta"><i class="fa-solid fa-map-pin"></i> <span id="modalLocation">Location</span>
+                    </p>
+
+                    <form id="leadForm" class="lead-form">
+                        <input type="hidden" id="modalEventId">
+                        <label>Email Address</label>
+                        <input type="email" id="userEmail" placeholder="you@example.com" required>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="consent" checked>
+                            <label for="consent">Send me updates for similar events</label>
+                        </div>
+                        <button type="submit" class="btn-checkout">
+                            GET TICKETS <i class="fa-solid fa-ticket-alt"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

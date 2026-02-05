@@ -1,0 +1,10 @@
+Flask
+SQLAlchemy
+Flask-SQLAlchemy
+selenium
+webdriver-manager
+Flask-APScheduler
+requests
+authlib
+flask-login
+python-dotenv
